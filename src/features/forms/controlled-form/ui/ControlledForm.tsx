@@ -1,15 +1,16 @@
-import { COUNTRIES } from '@/features/forms/controlled-form/model/constants';
-import type { FormSchema } from '@/features/forms/controlled-form/model/types';
-import { formSchema } from '@/features/forms/controlled-form/model/validation';
+import { COUNTRIES } from '@/shared/model/forms/constants';
+import type { FormSchema } from '@/shared/model/forms/types';
+import { formSchema } from '@/shared/model/forms/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { forwardRef } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 
-export const ControlledForm = () => {
+export const ControlledForm = forwardRef<HTMLFormElement>((_props, ref) => {
   const {
     register,
     handleSubmit,
     formState: { errors, isValid },
-  } = useForm({
+  } = useForm<FormSchema>({
     resolver: zodResolver(formSchema),
     mode: 'onChange',
     reValidateMode: 'onChange',
@@ -20,18 +21,31 @@ export const ControlledForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form ref={ref} onSubmit={handleSubmit(onSubmit)}>
       <fieldset>
         <div className="form-group">
           <label htmlFor="name">User Name</label>
           <input id="name" {...register('name')} placeholder="Vladimir" />
-          {errors.name && <span className="error">{errors.name.message}</span>}
+          {errors.name && (
+            <span role="alert" className="error">
+              {errors.name.message}
+            </span>
+          )}
         </div>
 
         <div className="form-group">
           <label htmlFor="age">User Age</label>
-          <input id="age" {...register('age')} placeholder="33" />
-          {errors.age && <span className="error">{errors.age.message}</span>}
+          <input
+            id="age"
+            type="number"
+            {...register('age', { valueAsNumber: true })}
+            placeholder="33"
+          />
+          {errors.age && (
+            <span role="alert" className="error">
+              {errors.age.message}
+            </span>
+          )}
         </div>
 
         <div className="form-group">
@@ -43,7 +57,9 @@ export const ControlledForm = () => {
             placeholder="user@gmail.com"
           />
           {errors.email && (
-            <span className="error">{errors.email.message}</span>
+            <span role="alert" className="error">
+              {errors.email.message}
+            </span>
           )}
         </div>
       </fieldset>
@@ -51,9 +67,16 @@ export const ControlledForm = () => {
       <fieldset>
         <div className="form-group">
           <label htmlFor="password">Password</label>
-          <input id="password" type="password" {...register('password')} />
+          <input
+            id="password"
+            type="password"
+            {...register('password')}
+            aria-label="Enter a password"
+          />
           {errors.password && (
-            <span className="error">{errors.password.message}</span>
+            <span role="alert" className="error">
+              {errors.password.message}
+            </span>
           )}
         </div>
         <div className="form-group">
@@ -64,7 +87,9 @@ export const ControlledForm = () => {
             {...register('confirmPassword')}
           />
           {errors.confirmPassword && (
-            <span className="error">{errors.confirmPassword.message}</span>
+            <span role="alert" className="error">
+              {errors.confirmPassword.message}
+            </span>
           )}
         </div>
       </fieldset>
@@ -72,19 +97,29 @@ export const ControlledForm = () => {
       <fieldset>
         <div className="form-group">
           <label htmlFor="gender">Gender</label>
-          <select id="gender" {...register('gender')}>
+          <select
+            id="gender"
+            {...register('gender')}
+            aria-label="Select a gender"
+          >
             <option value="">Select gender</option>
             <option value="female">Female</option>
             <option value="male">Male</option>
           </select>
           {errors.gender && (
-            <span className="error">{errors.gender.message}</span>
+            <span role="alert" className="error">
+              {errors.gender.message}
+            </span>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="country">Country</label>
-          <select id="country" {...register('country')}>
+          <select
+            id="country"
+            {...register('country')}
+            aria-label="Select a country"
+          >
             <option value="">Select country</option>
             {COUNTRIES.map((c) => (
               <option key={c} value={c}>
@@ -93,7 +128,9 @@ export const ControlledForm = () => {
             ))}
           </select>
           {errors.country && (
-            <span className="error">{errors.country.message}</span>
+            <span role="alert" className="error">
+              {errors.country.message}
+            </span>
           )}
         </div>
       </fieldset>
@@ -107,7 +144,9 @@ export const ControlledForm = () => {
           accept="image/png,image/jpeg"
         />
         {errors.picture && (
-          <span className="error">{errors.picture.message}</span>
+          <span role="alert" className="error">
+            {errors.picture.message}
+          </span>
         )}
       </div>
 
@@ -115,11 +154,17 @@ export const ControlledForm = () => {
         <input id="terms" type="checkbox" {...register('terms')} />
         <label htmlFor="terms">I accept Terms & Conditions</label>
       </div>
-      {errors.terms && <span className="error">{errors.terms.message}</span>}
+      {errors.terms && (
+        <span role="alert" className="error">
+          {errors.terms.message}
+        </span>
+      )}
 
       <button className="submit-btn" type="submit" disabled={!isValid}>
         Submit
       </button>
     </form>
   );
-};
+});
+
+ControlledForm.displayName = 'ControlledForm';
