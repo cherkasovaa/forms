@@ -3,7 +3,7 @@ import {
   GENDER,
   MAX_FILE_SIZE,
   NON_EMPTY_MESSAGE,
-} from '@/features/forms/controlled-form/model/constants';
+} from '@/shared/model/forms/constants';
 import * as z from 'zod';
 
 export const formSchema = z
@@ -11,7 +11,7 @@ export const formSchema = z
     name: z
       .string()
       .regex(/^[A-Z][a-zA-Z]*$/g, 'First letter must be uppercase'),
-    age: z.coerce
+    age: z
       .number({ error: 'The age must be a number' })
       .min(1, 'The age can not be negative or 0'),
     email: z.email(),
