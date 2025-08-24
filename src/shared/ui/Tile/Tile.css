@@ -1,0 +1,14 @@
+.tile {
+  border: 1px solid rgba(248, 245, 245, 0.1);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.tile img {
+  --size: 200px;
+
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  margin: 0 auto 1rem;
+}
