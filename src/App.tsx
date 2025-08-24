@@ -23,8 +23,8 @@ function App() {
       </div>
 
       <div className="tiles">
-        {users.map((u, index) => (
-          <Tile key={index} user={u} isLast={users.length - 1 === index} />
+        {users.map((user, index) => (
+          <Tile key={index} user={user} isLast={users.length - 1 === index} />
         ))}
       </div>
 

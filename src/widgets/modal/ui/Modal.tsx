@@ -9,8 +9,11 @@ export const Modal = ({ children, isOpen, onClose }: ModalProps) => {
   useEffect(() => {
     if (!isOpen) return;
 
-    const closeOnEscapeKey = (e: KeyboardEvent) =>
-      e.key === 'Escape' ? onClose() : null;
+    const closeOnEscapeKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
 
     document.body.addEventListener('keydown', closeOnEscapeKey);
 
@@ -22,8 +25,8 @@ export const Modal = ({ children, isOpen, onClose }: ModalProps) => {
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as Node;
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Node;
 
       const isInsideClick = contentRef.current?.contains(target);
 
@@ -37,11 +40,15 @@ export const Modal = ({ children, isOpen, onClose }: ModalProps) => {
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen) return;
 
   return (
     <Portal>
-      <div className="modal-overlay" onClick={onClose}>
+      <div
+        className="modal-overlay"
+        onClick={onClose}
+        data-testid="modal-overlay"
+      >
         <div className="modal" onClick={(e) => e.stopPropagation()}>
           <div ref={contentRef}>{children}</div>
         </div>

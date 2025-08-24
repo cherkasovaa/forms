@@ -5,7 +5,7 @@ import { forwardRef } from 'react';
 export const UserForm = forwardRef<HTMLFormElement, UserFormProps>(
   ({ onSubmit, errors, isValid = true, register, refs }, ref) => {
     return (
-      <form ref={ref} onSubmit={onSubmit}>
+      <form ref={ref} onSubmit={onSubmit} role="form">
         <fieldset>
           <div className="form-group">
             <label htmlFor="name">User Name</label>
