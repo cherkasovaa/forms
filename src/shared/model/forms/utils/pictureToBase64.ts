@@ -3,7 +3,8 @@ import type { FormSchema } from '@/shared/model/forms/types';
 
 export const pictureBase64 = (
   hook: (state: User) => void,
-  data: FormSchema
+  data: FormSchema,
+  source: 'controlled' | 'uncontrolled'
 ) => {
   let pictureBase64 = '';
   const file = data.picture[0];
@@ -11,7 +12,7 @@ export const pictureBase64 = (
 
   reader.onloadend = () => {
     pictureBase64 = reader.result as string;
-    hook({ ...data, picture: pictureBase64, source: 'controlled' });
+    hook({ ...data, picture: pictureBase64, source });
   };
 
   reader.readAsDataURL(file);

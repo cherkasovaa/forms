@@ -22,7 +22,7 @@ export const ControlledForm = forwardRef<HTMLFormElement, ControlledFormProps>(
     const { addUser } = useUserStore();
 
     const onSubmit: SubmitHandler<FormSchema> = (data) => {
-      pictureBase64(addUser, data);
+      pictureBase64(addUser, data, 'controlled');
       onSuccess();
     };
 
