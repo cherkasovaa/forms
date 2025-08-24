@@ -4,4 +4,6 @@ export interface UncontrolledFormProps {
   onSuccess: () => void;
 }
 
-export type FormErrors = Partial<Record<keyof FormSchema, string>>;
+export type FormErrors = Partial<
+  Record<keyof FormSchema, { message?: string }>
+>;
